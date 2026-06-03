@@ -1,0 +1,23 @@
+__author__ = 'marble_xu'
+
+import pygame as pg
+from . import setup, tools
+from . import constants as c
+from .states import main_menu, load_screen, level
+
+# نقطة الدخول الرئيسية للتطبيق:
+# - ننشئ كائن التحكم العام Control الذي يدير حلقة اللعبة والأحداث.
+# - نقوم بتجهيز قاموس الحالات (State Machine) الذي يربط اسم الحالة بالكائن المنفّذ لها.
+# - نبدأ من حالة القائمة الرئيسية MAIN_MENU، ثم تتناوب الحالات حسب منطق كل حالة.
+def main():
+    game = tools.Control()
+    state_dict = {c.MAIN_MENU: main_menu.Menu(),
+                  c.LOAD_SCREEN: load_screen.LoadScreen(),
+                  c.LEVEL: level.Level(),
+                  c.GAME_OVER: load_screen.GameOver(),
+                  c.TIME_OUT: load_screen.TimeOut(),
+                  c.GOOD_BAY: load_screen.GoodBay()}
+    # تهيئة آلة الحالات بالحالة الابتدائية
+    game.setup_states(state_dict, c.MAIN_MENU)
+    # تشغيل الحلقة الرئيسية: استقبال المدخلات، تحديث الحالة الحالية، الرسم على الشاشة
+    game.main()
